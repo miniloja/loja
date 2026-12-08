@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo — Loja</title>
+  <!-- Ícones Iconoir -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/iconoir-icons/iconoir@main/css/iconoir.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <i class="iconoir-smartphone-device"></i>
+      <span id="storeNameEl">TechStore</span>
+    </div>
+    <button class="cart-trigger" id="openCartBtn" type="button" aria-label="Abrir carrinho">
+      <i class="iconoir-shopping-bag"></i>
+      <span>Carrinho</span>
+      <span class="cart-badge" id="headerCartCount">0</span>
+    </button>
+  </header>
+
+  <main class="container">
+    <!-- Barra de busca embaixo da topbar -->
+    <div class="search-box">
+      <i class="iconoir-search search-icon"></i>
+      <input
+        id="searchInput"
+        class="search-input"
+        type="search"
+        placeholder="Buscar produtos..."
+        aria-label="Buscar produtos"
+      />
+      <button id="clearSearchBtn" class="clear-search-btn" type="button" aria-label="Limpar busca">
+        <i class="iconoir-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Chips gerados dinamicamente por renderCategoryChips() na store.js -->
+    <nav class="chips-bar" id="chipsBar" aria-label="Categorias"></nav>
+
+    <!-- Banner embaixo dos chips -->
+    <section class="promo-banner" aria-label="Destaque da loja">
+      <div>
+        <span class="promo-banner-tag">Atendimento via WhatsApp</span>
+        <h1 id="storeBannerTitle">Produtos selecionados a pronta entrega</h1>
+        <p id="storeBannerDesc">Monte seu carrinho e finalize o pedido direto no WhatsApp.</p>
+      </div>
+      <i class="iconoir-whatsapp promo-banner-icon" aria-hidden="true"></i>
+    </section>
+
+    <!-- Grade de produtos -->
+    <section class="catalog-grid" id="catalogGrid" aria-label="Produtos à venda"></section>
+  </main>
+
+  <!-- Barra inferior fixa do carrinho no mobile -->
+  <div class="floating-cart-bar" id="floatingCartBar">
+    <div class="floating-cart-info">
+      <span id="floatingCountText">0 itens</span>
+      <strong id="floatingTotalText">R$ 0,00</strong>
+    </div>
+    <button class="btn-primary-checkout" id="floatingCheckoutBtn" type="button">
+      <i class="iconoir-shopping-bag"></i>
+      <span>Checkout</span>
+    </button>
+  </div>
+
+  <!-- Diálogo de detalhes do produto -->
+  <dialog id="productDialog" aria-labelledby="dialogProductTitle">
+    <div class="modal-header">
+      <h2 id="dialogProductTitle">Detalhes do produto</h2>
+      <button class="btn-close" id="closeProductDialog" type="button" aria-label="Fechar">
+        <i class="iconoir-xmark"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <img class="detail-img" id="dialogProductImg" src="" alt="" />
+      <div id="dialogStockSlot"></div>
+      <p class="detail-long-desc" id="dialogProductLongDesc"></p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-light" id="cancelProductDialog" type="button">Fechar</button>
+      <div id="dialogActionSlot"></div>
+    </div>
+  </dialog>
+
+  <!-- Diálogo do carrinho -->
+  <dialog id="cartDialog" aria-labelledby="dialogCartTitle">
+    <div class="modal-header">
+      <h2 id="dialogCartTitle">Seu Carrinho</h2>
+      <button class="btn-close" id="closeCartDialog" type="button" aria-label="Fechar carrinho">
+        <i class="iconoir-xmark"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div id="cartItemsContainer"></div>
+
+      <div class="customer-form" id="customerFormBox" style="display: none;">
+        <div class="field-group">
+          <label for="customerNameInput">Seu nome</label>
+          <input id="customerNameInput" type="text" placeholder="Ex.: Lucas Silva" />
+        </div>
+
+        <div class="field-group">
+          <label for="cepInput">CEP para entrega</label>
+          <input
+            id="cepInput"
+            type="text"
+            inputmode="numeric"
+            maxlength="9"
+            placeholder="00000-000"
+            aria-label="CEP"
+          />
+          <div class="cep-status" id="cepStatus"></div>
+        </div>
+
+        <div class="address-box" id="addressBox">
+          <div class="address-summary" id="addressSummary"></div>
+          <div class="address-row">
+            <div class="field-group">
+              <label for="addressNumberInput">Número</label>
+              <input id="addressNumberInput" type="text" placeholder="Ex.: 120" />
+            </div>
+            <div class="field-group">
+              <label for="addressComplementInput">Complemento (opcional)</label>
+              <input id="addressComplementInput" type="text" placeholder="Apto, bloco, casa..." />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <div>
+        <div class="cart-total-label">Total</div>
+        <div class="cart-total-value" id="cartTotalValue">R$ 0,00</div>
+      </div>
+      <button class="btn-whatsapp" id="checkoutWhatsappBtn" type="button" disabled>
+        <i class="iconoir-chat-bubble"></i>
+        <span>Pedir no WhatsApp</span>
+      </button>
+    </div>
+  </dialog>
+
+  <script type="module" src="./store.js"></script>
+</body>
+</html>

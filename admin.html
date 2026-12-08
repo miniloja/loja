@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel da Loja — Admin</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/iconoir-icons/iconoir@main/css/iconoir.css" />
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --border: #e2e6ef;
+      --text: #111827;
+      --muted: #6b7280;
+      --primary: #111827;
+      --primary-text: #ffffff;
+      --danger: #b91c1c;
+      --radius: 12px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    @media (min-width: 600px) {
+      .container {
+        padding: 20px 16px 48px;
+      }
+    }
+
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+    }
+
+    @media (min-width: 600px) {
+      .card-box {
+        padding: 20px;
+      }
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      margin: auto;
+    }
+
+    .login-card h1 {
+      margin: 0 0 6px;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .login-card p.sub {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .cadastro-extras {
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 12px 12px 2px;
+      margin-bottom: 14px;
+    }
+
+    .slug-preview {
+      font-size: 0.8rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .login-switch {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .link-btn {
+      display: inline;
+      border: none;
+      background: none;
+      padding: 0;
+      font-size: inherit;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .link-btn:hover {
+      background: none;
+      opacity: 0.78;
+    }
+
+    .admin-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .admin-header h1 {
+      margin: 0;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .loja-sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+    }
+
+    @media (min-width: 600px) {
+      .header-actions {
+        width: auto;
+      }
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #f3f4f6;
+    }
+
+    button.btn-primary {
+      background: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    button.btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    button.btn-danger {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .search-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-row .iconoir-search {
+      position: absolute;
+      left: 12px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-row input {
+      width: 100%;
+      padding: 10px 38px 10px 38px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 6px;
+      border: none;
+      background: transparent;
+      padding: 6px;
+      color: var(--muted);
+      display: none;
+    }
+
+    .clear-search-btn.visible {
+      display: inline-flex;
+    }
+
+    .chips-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .campo label {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .campo input,
+    .campo select,
+    .campo textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .config-divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 16px 0;
+    }
+
+    .copy-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .copy-row input {
+      flex: 1;
+      min-width: 0;
+      background: var(--bg);
+      color: var(--muted);
+    }
+
+    .copy-row button {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .msg {
+      min-height: 20px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 8px 0 0;
+    }
+
+    .lista-admin {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .item-prod {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fafafa;
+    }
+
+    .item-prod-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .item-prod-acoes {
+      display: flex;
+      gap: 6px;
+    }
+
+    dialog {
+      width: min(540px, calc(100% - 24px));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
+    }
+
+    dialog::backdrop {
+      background: rgba(17, 24, 39, 0.45);
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dialog-header h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dialog-body {
+      padding: 18px 20px;
+    }
+
+    .dialog-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Tela de Login / Cadastro de Loja -->
+  <section id="login-box" class="card-box login-card">
+    <h1 id="auth-titulo"><i class="iconoir-store"></i> Entrar no Painel</h1>
+    <p id="auth-subtitulo" class="sub">Acesse com o e-mail e senha do dono da loja.</p>
+
+    <form id="login-form">
+      <div class="campo">
+        <label for="login-email">E-mail</label>
+        <input id="login-email" name="email" type="email" autocomplete="email" required placeholder="lojista@exemplo.com" />
+      </div>
+
+      <div class="campo">
+        <label for="login-senha">Senha</label>
+        <input id="login-senha" name="senha" type="password" autocomplete="current-password" required placeholder="••••••••" />
+      </div>
+
+      <div id="cadastro-extras" class="cadastro-extras" hidden>
+        <div class="campo">
+          <label for="cad-nome-loja">Nome da loja ou @ do Instagram</label>
+          <input id="cad-nome-loja" name="nomeLoja" type="text" placeholder="Ex.: Studio Bella ou @studiobella" />
+        </div>
+
+        <div class="campo">
+          <label for="cad-slug-loja">Link / ID da vitrine</label>
+          <input id="cad-slug-loja" name="slugLoja" type="text" placeholder="studio-bella" />
+          <span id="cad-slug-preview" class="slug-preview">Vitrine: ?loja=studio-bella</span>
+        </div>
+
+        <div class="campo">
+          <label for="cad-whatsapp">WhatsApp da loja (opcional)</label>
+          <input id="cad-whatsapp" name="whatsapp" type="tel" placeholder="Ex.: 5582999999999" />
+        </div>
+      </div>
+
+      <button id="btn-auth-submit" type="submit" class="btn-primary" style="width: 100%;">
+        <i class="iconoir-log-in"></i>
+        <span>Entrar</span>
+      </button>
+    </form>
+
+    <div class="login-switch">
+      <span id="auth-switch-texto">Ainda não tem loja?</span>
+      <button type="button" id="btn-alternar-modo" class="link-btn">Cadastrar loja</button>
+    </div>
+
+    <p id="login-status" class="msg"></p>
+  </section>
+
+  <!-- Área Administrativa -->
+  <main id="admin-box" class="container" hidden>
+    <header class="admin-header">
+      <div>
+        <h1><i class="iconoir-shop"></i> <span id="loja-nome-info">Loja</span></h1>
+        <div class="loja-sub">Gerenciamento de catálogo <span id="loja-id-info"></span></div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="btn-abrir-config">
+          <i class="iconoir-settings"></i>
+          <span>Config</span>
+        </button>
+        <button type="button" id="btn-abrir-novo-produto" class="btn-primary">
+          <i class="iconoir-plus-circle"></i>
+          <span>Novo produto</span>
+        </button>
+        <button type="button" id="btn-sair">
+          <i class="iconoir-log-out"></i>
+          <span>Sair</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="card-box">
+      <!-- Busca e Chips no topo -->
+      <div class="toolbar">
+        <div class="search-row">
+          <i class="iconoir-search" aria-hidden="true"></i>
+          <input
+            id="admin-search-input"
+            type="search"
+            placeholder="Buscar produto por nome, código ou categoria..."
+            aria-label="Buscar produtos no painel"
+          />
+          <button
+            type="button"
+            id="admin-clear-search"
+            class="clear-search-btn"
+            aria-label="Limpar busca"
+          >
+            <i class="iconoir-xmark"></i>
+          </button>
+        </div>
+
+        <nav id="admin-chips-bar" class="chips-bar" aria-label="Filtrar por categoria"></nav>
+      </div>
+
+      <p id="admin-msg" class="msg"></p>
+
+      <!-- Lista de produtos -->
+      <div id="lista-admin" class="lista-admin"></div>
+    </section>
+  </main>
+
+  <!-- Modal de Configurações da Loja (WhatsApp + Link da Vitrine) -->
+  <dialog id="config-dialog" aria-labelledby="config-dialog-title">
+    <div class="dialog-header">
+      <h2 id="config-dialog-title"><i class="iconoir-settings"></i> Configurações da Loja</h2>
+      <button type="button" id="btn-fechar-config" aria-label="Fechar configurações">
+        <i class="iconoir-xmark"></i>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <form id="loja-config-form">
+        <div class="campo">
+          <label for="loja-whatsapp">WhatsApp de atendimento (DDI + DDD + Número)</label>
+          <input
+            id="loja-whatsapp"
+            type="text"
+            placeholder="Ex.: 5582999999999"
+            required
+          />
+        </div>
+        <div class="dialog-footer">
+          <button type="submit" class="btn-primary">
+            <i class="iconoir-check"></i>
+            <span>Salvar WhatsApp</span>
+          </button>
+        </div>
+      </form>
+
+      <hr class="config-divider" />
+
+      <div class="campo">
+        <label for="loja-url-vitrine">Link da vitrine para colocar na bio do Instagram</label>
+        <div class="copy-row">
+          <input
+            id="loja-url-vitrine"
+            type="text"
+            readonly
+            aria-label="URL pública da vitrine"
+          />
+          <button type="button" id="btn-copiar-url" aria-label="Copiar link da vitrine">
+            <i class="iconoir-copy"></i>
+            <span>Copiar</span>
+          </button>
+        </div>
+      </div>
+
+      <p id="loja-config-msg" class="msg"></p>
+    </div>
+  </dialog>
+
+  <!-- Modal de Cadastro / Edição de Produto -->
+  <dialog id="produto-dialog" aria-labelledby="form-titulo">
+    <div class="dialog-header">
+      <h2 id="form-titulo"><i class="iconoir-box"></i> Novo produto</h2>
+      <button type="button" id="btn-fechar-produto" aria-label="Fechar formulário">
+        <i class="iconoir-xmark"></i>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <form id="produto-form">
+        <div class="grid-2">
+          <div class="campo">
+            <label for="prod-id">Código / ID do produto</label>
+            <input id="prod-id" type="text" required placeholder="Ex.: FN-11" />
+          </div>
+          <div class="campo">
+            <label for="prod-category">Categoria</label>
+            <input id="prod-category" type="text" required placeholder="Ex.: fones" />
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="prod-name">Nome do produto</label>
+          <input id="prod-name" type="text" required placeholder="Ex.: Fone Bluetooth" />
+        </div>
+
+        <div class="grid-2">
+          <div class="campo">
+            <label for="prod-price">Preço (R$)</label>
+            <input id="prod-price" type="number" step="0.01" min="0" required placeholder="45.00" />
+          </div>
+          <div class="campo">
+            <label for="prod-stock">Disponibilidade</label>
+            <select id="prod-stock">
+              <option value="true">Disponível (em estoque)</option>
+              <option value="false">Esgotado (sem estoque)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="prod-image">URL da imagem</label>
+          <input id="prod-image" type="url" required placeholder="https://..." />
+        </div>
+
+        <div class="campo">
+          <label for="prod-image-file">Ou enviar foto do dispositivo (comprimida antes do envio)</label>
+          <input id="prod-image-file" type="file" accept="image/*" />
+          <small id="prod-upload-status" class="msg"></small>
+        </div>
+
+        <div class="campo">
+          <label for="prod-desc">Descrição detalhada</label>
+          <textarea id="prod-desc" rows="3" placeholder="Detalhes técnicos, garantia, observações..."></textarea>
+        </div>
+
+        <div class="dialog-footer">
+          <button type="button" id="btn-limpar">
+            <i class="iconoir-refresh"></i>
+            <span>Limpar</span>
+          </button>
+          <button type="submit" class="btn-primary">
+            <i class="iconoir-floppy-disk"></i>
+            <span>Salvar produto</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script type="module" src="./admin.js"></script>
+</body>
+</html>
