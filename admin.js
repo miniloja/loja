@@ -195,7 +195,7 @@ function definirModoCadastro(ativo) {
 
 function obterUrlVitrine(slugLoja) {
   if (!slugLoja) return "";
-  const url = new URL("./index.html", window.location.href);
+  const url = new URL("./", window.location.href);
   url.searchParams.set("loja", slugLoja);
   return url.toString();
 }
